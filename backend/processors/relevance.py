@@ -3,7 +3,7 @@
 KEYWORDS = {
     "Backend": ["backend", "back-end", "api", "fastapi", "django"],
     "Cloud": ["cloud", "aws", "azure", "gcp", "devops", "kubernetes"],
-    "Software": ["software engineer", "software developer", "python", "java"],
+    "Software": ["software", "python", "java"],
     "AI/ML": ["ai", "ml", "machine learning", "deep learning", "llm"],
     "Data": ["data science", "data scientist", "data analyst"],
 }

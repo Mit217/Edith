@@ -11,6 +11,7 @@ from backend.database.models import Opportunity
 from backend.processors.relevance import evaluate
 import os
 from backend.database.models import Notification
+from backend.collectors.workday import collect_intel
 
 router = APIRouter()
 
@@ -42,6 +43,10 @@ def collect_rss(db: Session = Depends(get_db)):
             results[url] = collect_feed(db, url)
         except requests.RequestException as error:
             results[url] = {"error": str(error)}
+        try:
+            results["intel"] = collect_intel(db)
+        except requests.RequestException as error:
+            results["intel"] = {"error": str(error)}
     return results
 
 @router.post("/notify/telegram")
