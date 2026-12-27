@@ -8,7 +8,9 @@ KEYWORDS = {
     "Data": ["data science", "data scientist", "data analyst"],
 }
 OPEN_LOCATIONS = ["india", "anywhere", "worldwide", "asia"]
-SENIOR = ["senior", "sr", "staff", "principal", "lead", "manager", "director"]
+SENIOR = ["senior", "sr", "staff", "principal", "lead", "manager", "director",
+          "intermediate", "ii", "iii", "iv", "l2", "l3", "l4"]
+ENTRY = ["intern", "internship", "junior", "graduate", "fresher", "trainee", "entry level", "entry-level"]
 
 def has(text, words):
     return any(re.search(rf"\b{re.escape(w)}\b", text, re.I) for w in words)
@@ -24,4 +26,6 @@ def evaluate(item):
         if points:
             score += points
             matches.append(interest)
-    return score, matches
+        if score and has(item.title, ENTRY):
+            score += 20  # show internships and entry-level roles first
+        return score, matches

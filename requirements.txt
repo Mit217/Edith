@@ -6,3 +6,4 @@ requests
 beautifulsoup4
 python-dotenv
 apscheduler<4
+nPySide6
