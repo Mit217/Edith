@@ -66,7 +66,7 @@ window.itemDoubleClicked.connect(open_job)
 timer = QTimer()
 timer.timeout.connect(refresh)
 timer.start(10 * 60 * 1000)  # every 10 minutes
-
+QTimer.singleShot(20000, refresh)
 tray.show()
 show_window()
 sys.exit(app.exec())
